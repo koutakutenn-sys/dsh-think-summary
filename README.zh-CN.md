@@ -120,7 +120,7 @@ dsh plugin --profile <你的 profile> add @drifter-yh/dsh-think-summary
 
 ## 兼容性
 
-- Harness `>=0.2.2-rc.1 <0.2.3-0`，已在 `0.2.2-rc.1` 的 desktop profile 实测（它跑的就是同一套 Web 客户端）。
+- 此 fork 接受 Harness `0.3.0-rc.3`，并保留原有的 `>=0.2.2-rc.1 <0.2.3-0` 范围。`0.3.0-rc.3` 的摘要请求由宿主 WebServer 鉴权。
 - 原生思考行支持 `@deepseek-ai/dsh-experimental-cot-translation-bundle`。
 
 ## 已知限制

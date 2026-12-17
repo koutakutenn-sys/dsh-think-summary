@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createHash } from 'node:crypto';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -10,6 +10,7 @@ import { apply } from '../index.js';
 /** Build an app with a fake llm + webServer and return the route handler. */
 function createApp({ config = {}, llm, seedCache } = {}) {
   const routes = [];
+  const effects = [];
   const calls = { llm: 0 };
   const fakeLlm = llm ?? {
     async *stream() {
@@ -26,12 +27,13 @@ function createApp({ config = {}, llm, seedCache } = {}) {
     get: (name) => (name === 'llm' ? fakeLlm : undefined),
     inject: (services, callback) => {
       callback({
+        effect: (install) => effects.push(install()),
         llm: fakeLlm,
         get: (name) => (name === 'llm' ? fakeLlm : undefined),
         webServer: {
           register(route) {
             routes.push(route);
-            return () => {};
+            return () => routes.splice(routes.indexOf(route), 1);
           },
         },
       });
@@ -45,11 +47,30 @@ function createApp({ config = {}, llm, seedCache } = {}) {
   assert.equal(routes.length, 1, 'expected exactly one route registration');
   return {
     handler: routes[0].handler,
+    routes,
+    dispose: () => effects.forEach((dispose) => dispose()),
     calls,
     cachePath,
     cleanup: () => rmSync(dir, { recursive: true, force: true }),
   };
 }
+
+test('the manifest admits the exact 0.3.0-rc.3 release', () => {
+  const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  assert.equal(pkg.engines.dsh, pkg.dsh.compatibility.dsh);
+  assert.ok(pkg.engines.dsh.split(' || ').includes('0.3.0-rc.3'));
+});
+
+test('the summary route requires Harness authentication and is removed on unload', () => {
+  const app = createApp();
+  try {
+    assert.equal(app.routes[0].auth, 'required');
+    app.dispose();
+    assert.deepEqual(app.routes, []);
+  } finally {
+    app.cleanup();
+  }
+});
 
 /** Invoke the handler with a fake request and capture the response. */
 async function request(handler, { method = 'POST', path = '/dsh-think-summary/summarize', body, address = '127.0.0.1' } = {}) {

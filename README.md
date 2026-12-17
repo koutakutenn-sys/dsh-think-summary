@@ -135,7 +135,7 @@ out no longer re-hits the endpoint.
 
 ## Compatibility
 
-- Harness `>=0.2.2-rc.1 <0.2.3-0`; verified on `0.2.2-rc.1` using the desktop profile (the same web client Harness serves).
+- This fork accepts Harness `0.3.0-rc.3` and keeps the existing `>=0.2.2-rc.1 <0.2.3-0` range. The `0.3.0-rc.3` host authenticates summary requests through its WebServer.
 - The native reasoning row supports `@deepseek-ai/dsh-experimental-cot-translation-bundle`.
 
 ## Limitations
