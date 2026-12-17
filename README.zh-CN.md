@@ -134,7 +134,7 @@ dsh plugin --profile <你的 profile> add @drifter-yh/dsh-think-summary
 
 | 现象 | 检查 |
 | --- | --- |
-| 完全没有要点 | 插件启用了吗？`curl http://127.0.0.1:<端口>/dsh-think-summary/status` |
+| 完全没有要点 | 检查插件是否启用，再从已登录的 Harness 会话同源访问 `/dsh-think-summary/status`。 |
 | 行内显示「摘要已暂停」 | 悬停看原因：限速等窗口滑过；`budget` 调大宿主预算 |
 | 返回 `skipped: budget` | 调大 `maxCallsPerSession` / `maxCallsTotal` |
 | 宿主日志出现「摘要输出超长」 | 调大 `maxOutputTokens` 或调小 `maxInputChars` |

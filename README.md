@@ -149,7 +149,7 @@ out no longer re-hits the endpoint.
 
 | Symptom | Check |
 | --- | --- |
-| No bullets anywhere | Is the plugin enabled? `curl http://127.0.0.1:<port>/dsh-think-summary/status` |
+| No bullets anywhere | Check the plugin is enabled and open `/dsh-think-summary/status` on the same origin as your signed-in Harness session. |
 | Row shows `摘要已暂停` | Hover for the reason: rate window (wait for it to slide) or budget (raise the host ceilings) |
 | `skipped: budget` | Raise `maxCallsPerSession` / `maxCallsTotal` |
 | `摘要输出超长` in the host log | Raise `maxOutputTokens` or lower `maxInputChars` |
