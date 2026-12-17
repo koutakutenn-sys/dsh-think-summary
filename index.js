@@ -353,7 +353,7 @@ export function apply(ctx, config = {}) {
       try {
         if (!isLoopbackRequest(req)) { send(403, { error: 'loopback only' }); return; }
 
-        // 复用 DSH 的鉴权边界；拿不到就跳过（webServer 只监听 loopback）。
+        // 旧版由 Connection 检查请求。0.3.0 的 WebServer 在调用 handler 前完成鉴权。
         try {
           if (typeof scoped.connection?.requestRejection === 'function') {
             const rejection = scoped.connection.requestRejection(req);
@@ -394,7 +394,9 @@ export function apply(ctx, config = {}) {
     };
 
     try {
-      scoped.webServer.register({ kind: 'prefix', path: ROUTE, handler });
+      scoped.effect(() => scoped.webServer.register({
+        kind: 'prefix', path: ROUTE, auth: 'required', handler,
+      }), 'dsh-think-summary: HTTP route');
       log(`route registered at ${ROUTE} (${cfg.provider}/${cfg.model})`);
     } catch (error) {
       log(`route registration failed: ${error && error.message ? error.message : String(error)}`);

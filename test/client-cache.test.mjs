@@ -31,14 +31,30 @@ async function renderSettledReasoning({ ageHours, payload }) {
   });
   definition.factory((name) => name === 'react' ? react : {}).apply({ slots: {
     inject: (_name, register) => register(),
-    register: (options, component) => { if (options.key === 'assistant-step') render = component; },
+    register: (options, component) => { if (options.name === 'conversation.chat.turnTail') render = component; },
   } });
-  const entry = render({ node: { data: {
-    status: 'settled', time: Date.now() - ageHours * 3600e3,
-    blocks: [{ kind: 'reasoning', text: reasoning }],
-  } } });
-  const row = entry.type(entry.props).children[0].children[0];
-  row.type(row.props);
+  const node = {
+    key: 'assistant:1',
+    kind: 'assistant-step',
+    data: {
+      step: 1,
+      status: 'settled',
+      time: Date.now() - ageHours * 3600e3,
+      blocks: [{ kind: 'reasoning', text: reasoning }],
+    },
+  };
+  const snapshot = {
+    nodes: new Map([[node.key, node]]),
+    locations: { getTurn: () => [node.key] },
+  };
+  function mount(element) {
+    if (typeof element?.type === 'function') {
+      mount(element.type(element.props));
+    } else {
+      element?.children?.forEach(mount);
+    }
+  }
+  mount(render({ turn: { turn: 1 }, sessionId: 'history-test', useChat: (select) => select(snapshot) }));
   const dispose = effect();
   await new Promise(setImmediate);
   dispose?.();
