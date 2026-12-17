@@ -1,9 +1,9 @@
 # Third-Party Notices
 
-`@drifter-yh/dsh-think-summary` is MIT-licensed. It ships **no third-party runtime
-dependencies**; the client half borrows a small number of helpers and rendering
-patterns from the MIT-licensed projects below. Their notices are reproduced here as
-required by the MIT license.
+This MIT-licensed fork includes the upstream `dsh-think-summary` project and
+borrows client helpers and rendering patterns from the projects below. Their
+original notices are reproduced here. The package ships without third-party
+runtime dependencies.
 
 ---
 
@@ -53,6 +53,37 @@ SOFTWARE.
 MIT License
 
 Copyright (c) 2026 Fo-Rimuru
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+---
+
+## 3. dsh-think-summary (upstream) — MIT
+
+- Upstream: <https://github.com/Drifter-yh/dsh-think-summary>
+- Original license: <https://github.com/Drifter-yh/dsh-think-summary/blob/v0.2.0/LICENSE>
+
+```text
+MIT License
+
+Copyright (c) 2026 DeepSeek Harness community contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

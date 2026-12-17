@@ -2,9 +2,9 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-[![npm](https://img.shields.io/npm/v/@drifter-yh/dsh-think-summary)](https://www.npmjs.com/package/@drifter-yh/dsh-think-summary)
+[![upstream npm](https://img.shields.io/npm/v/@drifter-yh/dsh-think-summary?label=upstream%20npm)](https://www.npmjs.com/package/@drifter-yh/dsh-think-summary)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![dsh](https://img.shields.io/badge/dsh-0.2.2--rc.1-4D6BFE)](https://github.com/deepseek-ai/deepseek-harness)
+[![DeepSeek Harness 0.3.0-rc.3](https://img.shields.io/badge/dsh-0.3.0--rc.3-4D6BFE)](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.3)
 
 A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) plugin that turns each
 reasoning step into **one or two plain sentences**, so a 30-minute long-horizon run stays
@@ -37,21 +37,26 @@ Before:
 After:
 
 ```text
-› 思考摘要
-  我读完了插件的两半代码，确认摘要走的是本地端点；接下来改客户端的额度逻辑。
+› 思考  我已检查摘要的请求流程，接下来核对额度逻辑。
 ```
 
-The collapsed native **Think** row shows a summary as soon as its reasoning block
-finishes. Open the row to read the full text or switch between the original and
-the official translation.
+- The native **Think** row can show a completed reasoning block's summary before
+  the assistant starts answering. Expand the row to read the original or use the
+  official translation. Harness still renders assistant images.
+- An overflowing summary scrolls after 300 ms of hovering. Moving the pointer
+  away or clicking the row resets the scroll.
+- Summaries are saved locally and restored after a restart. Steps older than
+  three hours only look up existing summaries.
 
 ## Install
 
+Install this fork from GitHub for Harness `0.3.0-rc.3` support.
+
 ```bash
-dsh plugin --profile <your-profile> add @drifter-yh/dsh-think-summary
+dsh plugin --profile web add github:koutakutenn-sys/dsh-think-summary
 ```
 
-Some builds also expose a plugin registry under **Settings → Plugins**; otherwise use the command above.
+On Desktop, enter `github:koutakutenn-sys/dsh-think-summary` under **Plugins → Add plugin**.
 
 Restart Harness once after installing: the host half is loaded as a forked module and
 cannot be hot-swapped.
@@ -100,23 +105,19 @@ browser                                              host process
 
 - The client anchors summaries to the native collapsed reasoning previews.
   Clients without portal support use the composer and reply footer slots.
-- A summary is requested only when a step **settles** — never mid-stream.
-- Summaries are keyed by a SHA-1 of the (clamped) reasoning text, so identical text is
-  never billed twice, and the cache survives restarts.
-- Any failure (no route, timeout, truncation, empty output) degrades to the original
-  one-line excerpt. The plugin can never make the transcript worse than stock.
+- A completed reasoning block can request a summary while the rest of the turn
+  is still streaming.
+- The host reuses summaries by a hash of the clamped reasoning text and saves the
+  latest 2,000 entries to disk. Older steps use the cache-only `/lookup` endpoint.
+- If a summary is unavailable, the native preview retains its original excerpt.
 
 ## Cost and latency
 
-One cheap call per settled step. On `deepseek-v4.1-flash` a typical step takes 3–20 s
-and a few thousand input tokens; the answer itself is ~3 short lines. A 40-step run is
-well under one unit of currency on most routes — but this is a **paid** feature, so the
-budgets above exist on purpose.
+Generating an uncached summary makes a separate model call. Cost and latency
+depend on the configured model and input length. Opening steps older than three
+hours only reads the cache.
 
-Rows older than three hours are not backfilled; opening an old session does not trigger
-a wave of calls.
-
-The client also rate-limits itself with a **sliding window of 60 requests per 10 minutes**.
+The client allows **60 generation requests per 10 minutes** in a sliding window.
 When the window is full the row shows `摘要已暂停` (summary paused) and recovers
 automatically once it slides — replacing the old lifetime cap of 240 requests per page,
 which a long-lived desktop window could exhaust permanently. Host-side `skipped` answers
@@ -125,8 +126,7 @@ out no longer re-hits the endpoint.
 
 ## Privacy and security
 
-- Reasoning text is sent **only** to the provider you configure — the same provider that
-  already serves the conversation.
+- Reasoning text is sent only to the provider configured for summary generation.
 - Summaries are cached locally at `~/.dsh/storages/think-summary/cache.json`.
 - The HTTP endpoint (`/dsh-think-summary/*`) accepts loopback connections only, caps
   request bodies at 512 KB, requires `POST` for summarising, and runs at most two model
@@ -135,7 +135,8 @@ out no longer re-hits the endpoint.
 
 ## Compatibility
 
-- This fork accepts Harness `0.3.0-rc.3` and keeps the existing `>=0.2.2-rc.1 <0.2.3-0` range. The `0.3.0-rc.3` host authenticates summary requests through its WebServer.
+- Supported Harness versions are `0.3.0-rc.3` and `>=0.2.2-rc.1 <0.2.3-0`. On
+  `0.3.0-rc.3`, the host WebServer authenticates summary requests.
 - The native reasoning row supports `@deepseek-ai/dsh-experimental-cot-translation-bundle`.
 
 ## Limitations
@@ -143,7 +144,6 @@ out no longer re-hits the endpoint.
 - **Chinese bullets only** — the prompt asks for Chinese; other languages are not wired up.
 - **Reasoning effort cannot be disabled** on routes that only expose `low/high/max`, so
   `maxOutputTokens` must leave room for thinking. That is why the default is 2000.
-- **History is not fully backfilled** (3-hour window) to keep costs predictable.
 
 ## Troubleshooting
 
@@ -171,4 +171,6 @@ module registered through `window.__ModuleLoader__.load`.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Third-party notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+See [LICENSE](LICENSE) for the MIT license and copyright covering the changes in
+this fork. The upstream license and other notices are in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

@@ -2,9 +2,9 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-[![npm](https://img.shields.io/npm/v/@drifter-yh/dsh-think-summary)](https://www.npmjs.com/package/@drifter-yh/dsh-think-summary)
+[![上游 npm](https://img.shields.io/npm/v/@drifter-yh/dsh-think-summary?label=upstream%20npm)](https://www.npmjs.com/package/@drifter-yh/dsh-think-summary)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![dsh](https://img.shields.io/badge/dsh-0.2.2--rc.1-4D6BFE)](https://github.com/deepseek-ai/deepseek-harness)
+[![DeepSeek Harness 0.3.0-rc.3](https://img.shields.io/badge/dsh-0.3.0--rc.3-4D6BFE)](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.3)
 
 给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 用的插件：把每一步的
 思考原文压成 **1–2 句中文进度**，30 分钟的长任务也能一眼扫完；想看原文，点开还是完整思维链。
@@ -33,20 +33,22 @@ DeepSeek 没有这个通道，想得到同样的体验，只能本地再生成�
 装之后：
 
 ```text
-› 思考摘要
-  我读完了插件的两半代码，确认摘要走的是本地端点；接下来改客户端的额度逻辑。
+› 思考  我已检查摘要的请求流程，接下来核对额度逻辑。
 ```
 
-每段思考结束后，摘要会自动显示在原生「思考」行的折叠预览里。
-展开思考行可以查看完整原文或切换官方译文。
+- 一段思考结束后，原生「思考」行可以在助手开始回答前显示摘要。展开后可看原文或切换官方译文，助手发出的图片由 Harness 原生渲染。
+- 摘要超出一行时，悬停 300 毫秒后横向滚动。移开指针或点击思考行会重置滚动。
+- 摘要保存在本机，重启后可恢复。三小时以前的思考段只查询已有摘要。
 
 ## 安装
 
+使用 Harness `0.3.0-rc.3` 时，请从 GitHub 安装这个 fork。
+
 ```bash
-dsh plugin --profile <你的 profile> add @drifter-yh/dsh-think-summary
+dsh plugin --profile web add github:koutakutenn-sys/dsh-think-summary
 ```
 
-有些构建在 **设置 → 插件** 里带插件目录，也可以在那里安装；否则用上面的命令。
+桌面版可在 **插件 → 添加插件** 中输入 `github:koutakutenn-sys/dsh-think-summary`。
 
 装完需要**重启一次 Harness**：宿主半边是以模块形式加载的，不支持热替换。
 
@@ -93,26 +95,21 @@ dsh plugin --profile <你的 profile> add @drifter-yh/dsh-think-summary
 ```
 
 - 客户端把摘要放在原生折叠思考行。缺少 Portal 的客户端使用输入框上方和回复末尾的扩展槽。
-- 只在**一步结束**时请求摘要，流式中不打断。
-- 摘要以（截断后）思考文本的 SHA-1 为键，同样的内容只计费一次，重启后仍命中缓存。
-- 任何失败（没有可用路由、超时、输出被截断、模型没给要点）都退回原来的一行摘录，
-  装插件不会让转录比出厂更差。
+- 一段思考结束后即可请求摘要，同一轮的其余内容可以继续流式输出。
+- 宿主用截断后思考文本的哈希查找摘要，最近 2,000 条写入本机。较早的思考段通过 `/lookup` 查询缓存。
+- 摘要不可用时，原生思考预览仍显示原文摘录。
 
 ## 成本与延迟
 
-每步一次便宜调用。用 `deepseek-v4.1-flash` 时，单步通常 3–20 秒、几千输入 token，
-输出只有三行。40 步的任务在多数路由上花费不到「一块钱」量级——但这是**付费**功能，
-所以上面那些预算上限是刻意留的。
+生成一条未缓存的摘要需要额外请求模型，费用和延迟取决于配置的模型及输入长度。打开三小时以前的思考段只会读取缓存。
 
-超过 3 小时的步骤不做回填，打开旧会话不会触发一批调用。
-
-客户端另有一层滑动窗口限速：**每 10 分钟最多 60 次请求**。到顶后行内显示「摘要已暂停」，
+客户端对生成摘要的请求采用滑动窗口限速，**每 10 分钟最多 60 次**。到顶后行内显示「摘要已暂停」，
 窗口滑过去自动恢复，不会像旧版那样「一页 240 次，用光就永远停摆」。宿主明确返回
 `skipped`（预算用尽/关闭）时，同样的内容 10 分钟内不再重试，滚动来回挂载也不会空打端点。
 
 ## 隐私与安全
 
-- 思考文本只发给你配置的 provider，也就是本来就在跑这个会话的那个 provider。
+- 思考文本只发给为摘要配置的 provider。
 - 摘要缓存在本地 `~/.dsh/storages/think-summary/cache.json`。
 - HTTP 端点（`/dsh-think-summary/*`）只接受回环连接，请求体上限 512 KB，
   `summarize` 必须是 POST，同时最多两个模型调用。
@@ -120,7 +117,7 @@ dsh plugin --profile <你的 profile> add @drifter-yh/dsh-think-summary
 
 ## 兼容性
 
-- 此 fork 接受 Harness `0.3.0-rc.3`，并保留原有的 `>=0.2.2-rc.1 <0.2.3-0` 范围。`0.3.0-rc.3` 的摘要请求由宿主 WebServer 鉴权。
+- 支持 Harness `0.3.0-rc.3` 和 `>=0.2.2-rc.1 <0.2.3-0`。在 `0.3.0-rc.3` 上，摘要请求由宿主 WebServer 鉴权。
 - 原生思考行支持 `@deepseek-ai/dsh-experimental-cot-translation-bundle`。
 
 ## 已知限制
@@ -128,7 +125,6 @@ dsh plugin --profile <你的 profile> add @drifter-yh/dsh-think-summary
 - **只出中文要点**，多语言还没接。
 - 有些路由只提供 `low/high/max` 三档、关不掉思考，所以 `maxOutputTokens` 必须留够预算，
   默认 2000 就是这么来的。
-- **历史不回填**（3 小时窗口），为了保证成本可预期。
 
 ## 排查
 
@@ -156,4 +152,4 @@ npm pack --dry-run
 
 ## 许可证
 
-MIT，见 [LICENSE](LICENSE)；第三方声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+此 fork 新增改动的 MIT 许可证与版权署名见 [LICENSE](LICENSE)。上游许可证和其他第三方声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
