@@ -12,6 +12,9 @@ skimmable. The full chain of thought is still one click away.
 
 > Community plugin. Not affiliated with or maintained by DeepSeek AI.
 
+Fork maintained by [koutakutenn-sys](https://github.com/koutakutenn-sys) at
+[koutakutenn-sys/dsh-think-summary](https://github.com/koutakutenn-sys/dsh-think-summary).
+
 ## The problem
 
 Harness renders the model's **raw** chain of thought. In a long task that means:
@@ -171,6 +174,7 @@ module registered through `window.__ModuleLoader__.load`.
 
 ## License
 
-See [LICENSE](LICENSE) for the MIT license and copyright covering the changes in
-this fork. The upstream license and other notices are in
+Copyright © 2026 [KouTakutenn (koutakutenn-sys)](https://github.com/koutakutenn-sys).
+See [LICENSE](LICENSE) for the MIT license covering the changes in this fork.
+The upstream project and other third-party notices are in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

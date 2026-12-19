@@ -11,6 +11,9 @@
 
 > 社区插件，非 DeepSeek 官方产品，不受官方维护。
 
+本 fork 由 [koutakutenn-sys](https://github.com/koutakutenn-sys) 维护，仓库地址：
+[koutakutenn-sys/dsh-think-summary](https://github.com/koutakutenn-sys/dsh-think-summary)。
+
 ## 解决什么问题
 
 Harness 显示的是模型的**原始**思维链。长任务里就是这个样子：
@@ -152,4 +155,5 @@ npm pack --dry-run
 
 ## 许可证
 
-此 fork 新增改动的 MIT 许可证与版权署名见 [LICENSE](LICENSE)。上游许可证和其他第三方声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+Copyright © 2026 [KouTakutenn（koutakutenn-sys）](https://github.com/koutakutenn-sys)。
+此 fork 新增改动的 MIT 许可证与版权署名见 [LICENSE](LICENSE)。上游项目和其他第三方声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
