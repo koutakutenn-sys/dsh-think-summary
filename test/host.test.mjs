@@ -55,10 +55,12 @@ function createApp({ config = {}, llm, seedCache } = {}) {
   };
 }
 
-test('the manifest admits the exact 0.3.0-rc.3 release', () => {
+test('the manifest admits the exact 0.3.0-rc.3 and 0.3.0-rc.4 releases', () => {
   const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
   assert.equal(pkg.engines.dsh, pkg.dsh.compatibility.dsh);
-  assert.ok(pkg.engines.dsh.split(' || ').includes('0.3.0-rc.3'));
+  const ranges = pkg.engines.dsh.split(' || ');
+  assert.ok(ranges.includes('0.3.0-rc.3'));
+  assert.ok(ranges.includes('0.3.0-rc.4'));
 });
 
 test('the summary route requires Harness authentication and is removed on unload', () => {

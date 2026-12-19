@@ -4,7 +4,7 @@
 
 [![上游 npm](https://img.shields.io/npm/v/@drifter-yh/dsh-think-summary?label=upstream%20npm)](https://www.npmjs.com/package/@drifter-yh/dsh-think-summary)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![DeepSeek Harness 0.3.0-rc.3](https://img.shields.io/badge/dsh-0.3.0--rc.3-4D6BFE)](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.3)
+[![DeepSeek Harness 0.3.0-rc.3 / rc.4](https://img.shields.io/badge/dsh-0.3.0--rc.3%20%7C%20rc.4-4D6BFE)](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.4)
 
 给 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 用的插件：把每一步的
 思考原文压成 **1–2 句中文进度**，30 分钟的长任务也能一眼扫完；想看原文，点开还是完整思维链。
@@ -42,7 +42,7 @@ DeepSeek 没有这个通道，想得到同样的体验，只能本地再生成�
 
 ## 安装
 
-使用 Harness `0.3.0-rc.3` 时，请从 GitHub 安装这个 fork。
+使用 Harness `0.3.0-rc.3` / `0.3.0-rc.4` 时，请从 GitHub 安装这个 fork。
 
 ```bash
 dsh plugin --profile web add github:koutakutenn-sys/dsh-think-summary
@@ -117,7 +117,7 @@ dsh plugin --profile web add github:koutakutenn-sys/dsh-think-summary
 
 ## 兼容性
 
-- 支持 Harness `0.3.0-rc.3` 和 `>=0.2.2-rc.1 <0.2.3-0`。在 `0.3.0-rc.3` 上，摘要请求由宿主 WebServer 鉴权。
+- 支持 Harness `0.3.0-rc.3`、`0.3.0-rc.4` 和 `>=0.2.2-rc.1 <0.2.3-0`。在 `0.3.0-rc.3` / `0.3.0-rc.4` 上，摘要请求由宿主 WebServer 鉴权。
 - 原生思考行支持 `@deepseek-ai/dsh-experimental-cot-translation-bundle`。
 
 ## 已知限制
