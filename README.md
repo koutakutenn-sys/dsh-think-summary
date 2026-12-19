@@ -4,7 +4,7 @@
 
 [![upstream npm](https://img.shields.io/npm/v/@drifter-yh/dsh-think-summary?label=upstream%20npm)](https://www.npmjs.com/package/@drifter-yh/dsh-think-summary)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![DeepSeek Harness 0.3.0-rc.3](https://img.shields.io/badge/dsh-0.3.0--rc.3-4D6BFE)](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.3)
+[![DeepSeek Harness 0.3.0-rc.3 / rc.4](https://img.shields.io/badge/dsh-0.3.0--rc.3%20%7C%20rc.4-4D6BFE)](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.4)
 
 A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) plugin that turns each
 reasoning step into **one or two plain sentences**, so a 30-minute long-horizon run stays
@@ -50,7 +50,7 @@ After:
 
 ## Install
 
-Install this fork from GitHub for Harness `0.3.0-rc.3` support.
+Install this fork from GitHub for Harness `0.3.0-rc.3` / `0.3.0-rc.4` support.
 
 ```bash
 dsh plugin --profile web add github:koutakutenn-sys/dsh-think-summary
@@ -135,8 +135,8 @@ out no longer re-hits the endpoint.
 
 ## Compatibility
 
-- Supported Harness versions are `0.3.0-rc.3` and `>=0.2.2-rc.1 <0.2.3-0`. On
-  `0.3.0-rc.3`, the host WebServer authenticates summary requests.
+- Supported Harness versions are `0.3.0-rc.3`, `0.3.0-rc.4`, and `>=0.2.2-rc.1 <0.2.3-0`. On
+  `0.3.0-rc.3` / `0.3.0-rc.4`, the host WebServer authenticates summary requests.
 - The native reasoning row supports `@deepseek-ai/dsh-experimental-cot-translation-bundle`.
 
 ## Limitations
